@@ -64,7 +64,9 @@
           <span class="badge">Сервісний центр Chip & Byte</span>
           <!-- Typed.js працює всередині span#typed-device -->
           <h1 class="hero-title">
-            Професійний ремонт <span id="typed-device" class="typed-accent"></span> з гарантією 12 місяців
+            <span class="hero-line">Професійний ремонт</span>
+            <span class="typed-line"><span id="typed-device" class="typed-accent"></span></span>
+            <span class="hero-line">з гарантією 12 місяців</span>
           </h1>
           <p class="hero-desc">
             Від діагностики до складної пайки. Прозора ціна, відстеження статусів та ремонт без сюрпризів.
@@ -212,64 +214,68 @@
       </div>
     </section>
 
-    <!-- Відгуки (Swiper.js Слайдер) -->
+        <!-- Відгуки (Swiper.js Слайдер) -->
     <section class="testimonials-section" id="testimonials">
       <div class="testimonials-container">
         <h2 class="section-title text-center">Що кажуть клієнти</h2>
 
-        <!-- Головний контейнер Swiper -->
-        <div class="swiper testimonials-swiper">
-          <div class="swiper-wrapper">
-            
-            <!-- Слайд 1 -->
-            <div class="swiper-slide">
-              <article class="testimonial-card">
-                <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                <p class="testimonial-text">"Відновили залитий макбук, хоча в іншому сервісі сказали міняти плату. Дуже дякую!"</p>
-                <strong class="testimonial-author">Олексій М.</strong>
-              </article>
+        <div class="testimonials-slider-wrapper">
+          <!-- Головний контейнер Swiper -->
+          <div class="swiper testimonials-swiper">
+            <div class="swiper-wrapper">
+              
+              <!-- Слайд 1 -->
+              <div class="swiper-slide">
+                <article class="testimonial-card">
+                  <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                  <p class="testimonial-text">"Відновили залитий макбук, хоча в іншому сервісі сказали міняти плату. Дуже дякую!"</p>
+                  <strong class="testimonial-author">Олексій М.</strong>
+                </article>
+              </div>
+
+              <!-- Слайд 2 -->
+              <div class="swiper-slide">
+                <article class="testimonial-card">
+                  <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                  <p class="testimonial-text">"Сподобався прозорий розрахунок. Ціна не змінилась після ремонту."</p>
+                  <strong class="testimonial-author">Ірина В.</strong>
+                </article>
+              </div>
+
+              <!-- Слайд 3 -->
+              <div class="swiper-slide">
+                <article class="testimonial-card">
+                  <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+                  <p class="testimonial-text">"Зробили швидко, але довелось почекати деталь з Європи. Проте сервіс на висоті."</p>
+                  <strong class="testimonial-author">Максим С.</strong>
+                </article>
+              </div>
+
+              <!-- Слайд 4 -->
+              <div class="swiper-slide">
+                <article class="testimonial-card">
+                  <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                  <p class="testimonial-text">"Почистили ігровий ноутбук і замінили термопрокладки. Температури впали майже на 20 градусів!"</p>
+                  <strong class="testimonial-author">Дмитро К.</strong>
+                </article>
+              </div>
+
+              <!-- Слайд 5 -->
+              <div class="swiper-slide">
+                <article class="testimonial-card">
+                  <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                  <p class="testimonial-text">"Здали монітор без зображення — за день перепаяли блок живлення. Рекомендую хлопців."</p>
+                  <strong class="testimonial-author">Олена Т.</strong>
+                </article>
+              </div>
+
             </div>
 
-            <!-- Слайд 2 -->
-            <div class="swiper-slide">
-              <article class="testimonial-card">
-                <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                <p class="testimonial-text">"Сподобався прозорий розрахунок. Ціна не змінилась після ремонту."</p>
-                <strong class="testimonial-author">Ірина В.</strong>
-              </article>
-            </div>
-
-            <!-- Слайд 3 -->
-            <div class="swiper-slide">
-              <article class="testimonial-card">
-                <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
-                <p class="testimonial-text">"Зробили швидко, але довелось почекати деталь з Європи. Проте сервіс на висоті."</p>
-                <strong class="testimonial-author">Максим С.</strong>
-              </article>
-            </div>
-
-            <!-- Слайд 4 (доданий для плавної прокрутки слайдера) -->
-            <div class="swiper-slide">
-              <article class="testimonial-card">
-                <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                <p class="testimonial-text">"Почистили ігровий ноутбук і замінили термопрокладки. Температури впали майже на 20 градусів!"</p>
-                <strong class="testimonial-author">Дмитро К.</strong>
-              </article>
-            </div>
-
-            <!-- Слайд 5 (доданий для плавної прокрутки слайдера) -->
-            <div class="swiper-slide">
-              <article class="testimonial-card">
-                <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                <p class="testimonial-text">"Здали монітор без зображення — за день перепаяли блок живлення. Рекомендую хлопців."</p>
-                <strong class="testimonial-author">Олена Т.</strong>
-              </article>
-            </div>
-
+            <!-- Пагінація -->
+            <div class="swiper-pagination"></div>
           </div>
 
-          <!-- Елементи керування Swiper -->
-          <div class="swiper-pagination"></div>
+          <!-- Стрілки винесено за межі .swiper, щоб не накладалися на картки -->
           <div class="swiper-button-prev" aria-label="Попередній відгук"></div>
           <div class="swiper-button-next" aria-label="Наступний відгук"></div>
         </div>

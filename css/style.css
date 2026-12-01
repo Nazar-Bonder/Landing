@@ -1089,8 +1089,6 @@ input#otherToggle:checked ~ .other-textarea-wrapper textarea.form-input:focus {
   background-size: 20px 20px;
 }
 
-#diagnosticForm input.is-valid:focus-visible,
-
 #diagnosticForm textarea.is-valid {
   padding-right: 42px;
   background-color: var(--color-surface-default);
@@ -1100,6 +1098,8 @@ input#otherToggle:checked ~ .other-textarea-wrapper textarea.form-input:focus {
   background-position: right 14px top 14px;
   background-size: 20px 20px;
 }
+
+#diagnosticForm input.is-valid:focus-visible,
 
 #diagnosticForm textarea.is-valid:focus-visible {
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);

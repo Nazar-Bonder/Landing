@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
       backDelay: 1800,
       startDelay: 200,
       loop: true,
-      smartBackspace: false // Повністю стирає і заново друкує кожне слово
+      smartBackspace: false
     });
   }
 
@@ -25,8 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
     new Swiper('.testimonials-swiper', {
       slidesPerView: 1,
       spaceBetween: 24,
-      initialSlide: 0, // Гарантований старт з першого відгуку
-      rewind: true,    // Плавне повернення на початок замість проблемного loop при 5 слайдах
+      initialSlide: 0,
+      loop: true,
       grabCursor: true,
       autoplay: {
         delay: 4500,
@@ -34,12 +34,12 @@ document.addEventListener('DOMContentLoaded', () => {
         pauseOnMouseEnter: true
       },
       pagination: {
-        el: '.swiper-pagination',
+        el: '.testimonials-swiper .swiper-pagination',
         clickable: true
       },
       navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev'
+        nextEl: '.testimonials-slider-wrapper .swiper-button-next',
+        prevEl: '.testimonials-slider-wrapper .swiper-button-prev'
       },
       breakpoints: {
         640: {

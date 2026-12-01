@@ -1,23 +1,30 @@
 /* =========================================
-   1. TYPED.JS (Hero акцент та курсор)
+1. TYPED.JS (Hero 3-рядкова структура та акцент)
    ========================================= */
+.hero-line {
+  display: block;
+}
+
+.typed-line {
+  display: block;
+  min-height: 1.2em; /* Фіксує висоту рядка, щоб текст не стрибав при стиранні */
+}
+
 .typed-accent {
-  color: var(--primary-color, #2563eb);
-  border-bottom: 2px solid var(--primary-color, #2563eb);
-  padding-bottom: 2px;
+  color: var(--color-accent-strong, #C59B27);
 }
 
 .typed-cursor {
-  color: var(--primary-color, #2563eb);
+  color: var(--color-accent-strong, #C59B27);
   font-weight: 400;
 }
 
 /* =========================================
-   2. FANCYBOX (Секція "Виконані ремонти")
+2. FANCYBOX (Секція "Виконані ремонти")
    ========================================= */
 .cases-section {
   padding: 80px 20px;
-  background-color: var(--bg-secondary, #f8fafc);
+  background-color: var(--color-bg-default, #F8FAFC);
 }
 
 .cases-container {
@@ -33,10 +40,10 @@
 }
 
 .case-card {
-  background: #ffffff;
+  background: var(--color-surface-default, #FFFFFF);
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border-subtle, #E2E8F0);
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
   display: flex;
   flex-direction: column;
@@ -83,7 +90,7 @@
 }
 
 .case-image-link:hover .case-zoom-badge {
-  background: var(--primary-color, #2563eb);
+  background: var(--color-primary, #164E3B);
 }
 
 .case-info {
@@ -100,11 +107,15 @@
 }
 
 /* =========================================
-   3. SWIPER.JS (Слайдер відгуків)
+3. SWIPER.JS (Слайдер відгуків)
    ========================================= */
-.testimonials-swiper {
-  padding: 20px 12px 52px;
+.testimonials-slider-wrapper {
   position: relative;
+  padding: 0 56px; /* Місце під ліву і праву стрілки за межами карток */
+}
+
+.testimonials-swiper {
+  padding: 20px 8px 52px;
 }
 
 .testimonials-swiper .swiper-slide {
@@ -119,35 +130,46 @@
   justify-content: space-between;
 }
 
-.testimonials-swiper .swiper-button-prev,
-.testimonials-swiper .swiper-button-next {
+.testimonials-slider-wrapper .swiper-button-prev,
+.testimonials-slider-wrapper .swiper-button-next {
   width: 40px;
   height: 40px;
-  background: #ffffff;
+  top: calc(50% - 16px); /* Вирівнювання по вертикальному центру карток */
+  margin-top: 0;
+  transform: translateY(-50%);
+  background: var(--color-surface-default, #FFFFFF);
   border-radius: 50%;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border-subtle, #E2E8F0);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-  color: var(--primary-color, #2563eb);
+  color: var(--color-primary, #164E3B);
   transition: all 0.2s ease;
 }
 
-.testimonials-swiper .swiper-button-prev:hover,
-.testimonials-swiper .swiper-button-next:hover {
-  background: var(--primary-color, #2563eb);
-  color: #ffffff;
+.testimonials-slider-wrapper .swiper-button-prev {
+  left: 0;
 }
 
-.testimonials-swiper .swiper-button-prev::after,
-.testimonials-swiper .swiper-button-next::after {
+.testimonials-slider-wrapper .swiper-button-next {
+  right: 0;
+}
+
+.testimonials-slider-wrapper .swiper-button-prev:hover,
+.testimonials-slider-wrapper .swiper-button-next:hover {
+  background: var(--color-primary, #164E3B);
+  color: var(--color-on-primary, #FFFFFF);
+}
+
+.testimonials-slider-wrapper .swiper-button-prev::after,
+.testimonials-slider-wrapper .swiper-button-next::after {
   font-size: 16px;
   font-weight: 700;
 }
 
 .testimonials-swiper .swiper-pagination-bullet-active {
-  background: var(--primary-color, #2563eb);
+  background: var(--color-primary, #164E3B);
 }
 
-/* Адаптив для галереї кейсів */
+/* Адаптив */
 @media (max-width: 992px) {
   .cases-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -157,5 +179,14 @@
 @media (max-width: 640px) {
   .cases-grid {
     grid-template-columns: 1fr;
+  }
+
+  .testimonials-slider-wrapper {
+    padding: 0;
+  }
+
+  .testimonials-slider-wrapper .swiper-button-prev,
+  .testimonials-slider-wrapper .swiper-button-next {
+    display: none;
   }
 }
