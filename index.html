@@ -31,6 +31,11 @@
 
   <!-- Ініціалізація плагінів -->
   <script src="assets/js/plugins.js" defer></script>
+
+  <!-- Підключення файлів віджета -->
+  <link rel="stylesheet" href="css/widget.css">
+  <script src="assets/js/widget.js" defer></script>
+
 </head>
 <body>
 
@@ -46,6 +51,7 @@
         <a href="#about">Про нас</a>
         <a href="#cases">Наші роботи</a>
         <a href="#testimonials">Відгуки</a>
+        <a href="#calculator">Калькулятор</a>
       </nav>
       <div class="header-action">
         <a href="#booking" class="btn btn-primary">
@@ -148,13 +154,13 @@
           <!-- Кейс 1 -->
           <article class="case-card">
             <a 
-              href="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1200&q=80" 
+              href="assets/images/example_image1.png" 
               data-fancybox="repair-gallery" 
               data-caption="<strong>ASUS ROG Strix G15:</strong> Відновлення ланцюгів живлення після залиття та ультразвукова чистка плати. Вартість: 2 400 грн."
               class="case-image-link"
             >
               <img 
-                src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=80" 
+                src="assets/images/example_image1.png"
                 alt="Ремонт материнської плати ноутбука ASUS ROG"
                 loading="lazy"
               >
@@ -170,13 +176,13 @@
           <!-- Кейс 2 -->
           <article class="case-card">
             <a 
-              href="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1200&q=80" 
+              href="assets/images/example_image2.png"
               data-fancybox="repair-gallery" 
               data-caption="<strong>Кастомна збірка та обслуговування ПК:</strong> Заміна термоінтерфейсу на Honeywell PTM7950 та кабель-менеджмент. Вартість: 950 грн."
               class="case-image-link"
             >
               <img 
-                src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80" 
+                src="assets/images/example_image2.png"
                 alt="Обслуговування системи охолодження ПК"
                 loading="lazy"
               >
@@ -192,13 +198,13 @@
           <!-- Кейс 3 -->
           <article class="case-card">
             <a 
-              href="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" 
+              href="assets/images/example_image3.png"
               data-fancybox="repair-gallery" 
               data-caption="<strong>BGA-пайка відеочіпа:</strong> Реболінг та заміна чіпа пам'яті GDDR6 на інфрачервоній паяльній станції. Вартість: 3 100 грн."
               class="case-image-link"
             >
               <img 
-                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" 
+                src="assets/images/example_image3.png" 
                 alt="Мікросхема на друкованій платі"
                 loading="lazy"
               >
@@ -278,6 +284,247 @@
           <!-- Стрілки винесено за межі .swiper, щоб не накладалися на картки -->
           <div class="swiper-button-prev" aria-label="Попередній відгук"></div>
           <div class="swiper-button-next" aria-label="Наступний відгук"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Інтерактивний віджет: Калькулятор Ремонту та Апгрейду -->
+    <section class="calc-widget-section" id="calculator" aria-labelledby="calc-heading">
+      <div class="calc-widget-container">
+        <header class="calc-widget-header">
+          <span class="badge">Прозорий кошторис</span>
+          <h2 id="calc-heading" class="section-title">Калькулятор вартості послуг</h2>
+          <p class="section-desc">
+            Оберіть режим, вкажіть параметри пристрою — орієнтовна ціна та термін оновлюються миттєво.
+          </p>
+        </header>
+
+        <!-- Перемикач режимів (на десктопі на межах 1/3 та 2/3, на мобільному 50/50) -->
+        <div class="calc-mode-bar" role="tablist" aria-label="Режим калькулятора">
+          <button
+            type="button"
+            class="calc-mode-btn is-active"
+            id="mode-repair-btn"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-repair"
+            data-mode="repair"
+          >
+            <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Ремонт
+          </button>
+
+          <button
+            type="button"
+            class="calc-mode-btn"
+            id="mode-upgrade-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-upgrade"
+            data-mode="upgrade"
+          >
+            <i class="fa-solid fa-microchip" aria-hidden="true"></i> Апгрейд
+          </button>
+        </div>
+
+        <div class="calc-layout" id="repairCalculator">
+          <!-- Ліва колонка: параметри -->
+          <div class="calc-controls">
+
+            <!-- ==================== РЕЖИМ 1: РЕМОНТ ==================== -->
+<div id="panel-repair" class="calc-panel" role="tabpanel" aria-labelledby="mode-repair-btn">
+          <div class="calc-field">
+            <label for="repair-device" class="calc-label">Тип пристрою</label>
+            <select id="repair-device" class="calc-select">
+              <option value="laptop">Ноутбук</option>
+              <option value="pc">Стаціонарний ПК</option>
+              <option value="gpu">Відеокарта</option>
+              <option value="monitor">Монітор</option>
+            </select>
+          </div>
+
+          <fieldset class="calc-options">
+            <legend class="calc-label">Оберіть несправності / роботи</legend>
+
+            <label class="calc-checkbox-card">
+              <input type="checkbox" class="repair-work" value="cleaning" data-price="800" data-label="Чистка від пилу та заміна термопасти" checked>
+              <span class="calc-checkbox-text">
+                <strong>Чистка від пилу та заміна термопасти</strong>
+                <span>від 800 грн • 1 день</span>
+              </span>
+            </label>
+
+            <label class="calc-checkbox-card">
+              <input type="checkbox" class="repair-work" value="power" data-price="2200" data-label="Ремонт після залиття або не вмикається">
+              <span class="calc-checkbox-text">
+                <strong>Не вмикається / ремонт після залиття</strong>
+                <span>від 2 200 грн • 2–3 дні</span>
+              </span>
+            </label>
+
+            <label class="calc-checkbox-card">
+              <input type="checkbox" class="repair-work" value="bga" data-price="3000" data-label="Складний ремонт плати (заміна відеочіпа, мікросхем)">
+              <span class="calc-checkbox-text">
+                <strong>Складний ремонт плати (відеочіп, мікросхеми)</strong>
+                <span>від 3 000 грн • 3–4 дні</span>
+              </span>
+            </label>
+
+            <label class="calc-checkbox-card">
+              <input type="checkbox" class="repair-work" value="os" data-price="600" data-label="Встановлення Windows, драйверів та BIOS">
+              <span class="calc-checkbox-text">
+                <strong>Встановлення Windows, драйверів та налаштування BIOS</strong>
+                <span>від 600 грн • 1 день</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <fieldset class="calc-options">
+            <legend class="calc-label">Додаткові умови</legend>
+
+            <label class="calc-checkbox-card">
+              <input type="checkbox" id="repair-urgent">
+              <span class="calc-checkbox-text">
+                <strong>Терміновий ремонт (до 24 год)</strong>
+                <span>+30% до вартості робіт</span>
+              </span>
+            </label>
+
+            <label class="calc-checkbox-card">
+              <input type="checkbox" id="repair-delivery">
+              <span class="calc-checkbox-text">
+                <strong>Доставка кур'єром або Новою Поштою</strong>
+                <span>+250 грн</span>
+              </span>
+            </label>
+          </fieldset>
+        </div>
+
+        <!-- ==================== РЕЖИМ 2: АПГРЕЙД ==================== -->
+        <div id="panel-upgrade" class="calc-panel" role="tabpanel" aria-labelledby="mode-upgrade-btn" hidden>
+          <div class="calc-field">
+            <label for="upgrade-device" class="calc-label">Пристрій для апгрейду</label>
+            <select id="upgrade-device" class="calc-select">
+              <option value="pc">Стаціонарний ПК</option>
+              <option value="laptop">Ноутбук</option>
+            </select>
+          </div>
+
+          <!-- Оперативна пам'ять: числове поле + синхронізований слайдер -->
+          <div class="calc-field">
+            <div class="calc-label-row">
+              <label for="upgrade-ram-input" class="calc-label">Додати оперативної пам'яті (ГБ)</label>
+              <span class="calc-hint-inline">від 0 до 128 ГБ (110 грн / ГБ)</span>
+            </div>
+            <div class="calc-ram-controls">
+              <input
+                type="range"
+                id="upgrade-ram-range"
+                class="calc-range"
+                min="0"
+                max="128"
+                step="4"
+                value="16"
+                aria-label="Слайдер обсягу оперативної пам'яті"
+              >
+              <input
+                type="number"
+                id="upgrade-ram-input"
+                class="calc-input calc-input--short"
+                min="0"
+                max="128"
+                step="4"
+                value="16"
+                aria-describedby="upgrade-ram-error"
+                aria-invalid="false"
+              >
+            </div>
+            <p id="upgrade-ram-error" class="calc-error" role="alert" hidden></p>
+          </div>
+
+          <!-- SSD -->
+          <div class="calc-field">
+            <label for="upgrade-ssd" class="calc-label">Встановлення швидкого SSD-диска</label>
+            <select id="upgrade-ssd" class="calc-select">
+              <option value="none" data-price="0">Не потрібно (0 грн)</option>
+              <option value="512" data-price="1900">512 ГБ SSD (+1 900 грн)</option>
+              <option value="1000" data-price="3200">1 ТБ SSD (+3 200 грн)</option>
+              <option value="2000" data-price="5800">2 ТБ SSD (+5 800 грн)</option>
+            </select>
+          </div>
+
+          <!-- Додаткові роботи апгрейду -->
+          <fieldset class="calc-options">
+            <legend class="calc-label">Додатковий апгрейд</legend>
+
+            <label class="calc-checkbox-card" id="upgrade-cpu-card">
+              <input type="checkbox" id="upgrade-cpu">
+              <span class="calc-checkbox-text">
+                <strong>Заміна процесора + оновлення BIOS</strong>
+                <span id="upgrade-cpu-note">+900 грн (робота без вартості процесора)</span>
+              </span>
+            </label>
+
+            <label class="calc-checkbox-card">
+              <input type="checkbox" id="upgrade-cooling">
+              <span class="calc-checkbox-text">
+                <strong>Покращення охолодження (новий кулер / топова термопаста)</strong>
+                <span>+750 грн</span>
+              </span>
+            </label>
+
+            <label class="calc-checkbox-card">
+              <input type="checkbox" id="upgrade-migration">
+              <span class="calc-checkbox-text">
+                <strong>Перенесення Windows та файлів на новий SSD</strong>
+                <span>+500 грн</span>
+              </span>
+            </label>
+          </fieldset>
+        </div>
+          </div>
+
+          <!-- Права колонка: живий кошторис -->
+          <aside class="calc-summary" aria-live="polite">
+            <div class="calc-summary-head">
+              <h3 class="calc-summary-title">Попередній кошторис</h3>
+              <span class="calc-mode-badge" id="calc-mode-badge">Ремонт</span>
+            </div>
+
+            <dl class="calc-breakdown">
+              <div class="calc-row">
+                <dt>Пристрій</dt>
+                <dd id="calc-summary-device">Ноутбук</dd>
+              </div>
+              <div class="calc-row">
+                <dt>Основна частина</dt>
+                <dd id="calc-base-sum">800 грн</dd>
+              </div>
+              <div class="calc-row">
+                <dt>Додатково</dt>
+                <dd id="calc-extras-sum">0 грн</dd>
+              </div>
+              <div class="calc-row">
+                <dt>Орієнтовний термін</dt>
+                <dd id="calc-eta">1 день</dd>
+              </div>
+            </dl>
+
+            <div class="calc-total-box">
+              <span class="calc-total-label">Орієнтовна вартість:</span>
+              <strong class="calc-total-price" id="calc-total-price">800 грн</strong>
+            </div>
+
+            <p id="calc-global-error" class="calc-error" role="alert" hidden></p>
+
+            <div class="calc-summary-actions">
+              <button type="button" id="calc-apply-btn" class="btn btn-primary calc-btn-full">
+                Перенести розрахунок у заявку <i class="fa-solid fa-arrow-down icon-inline" aria-hidden="true"></i>
+              </button>
+              <button type="button" id="calc-reset-btn" class="btn btn-secondary calc-btn-full">
+                Скинути параметри
+              </button>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

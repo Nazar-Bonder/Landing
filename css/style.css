@@ -1100,12 +1100,8 @@ input#otherToggle:checked ~ .other-textarea-wrapper textarea.form-input:focus {
 }
 
 #diagnosticForm input.is-valid:focus-visible,
-
 #diagnosticForm textarea.is-valid:focus-visible {
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-  min-height: 112px;
-  overflow: hidden;
-  resize: none;
 }
 
 /* Текст помилки під полем */
