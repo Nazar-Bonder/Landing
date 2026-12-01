@@ -51,6 +51,8 @@
     const upgradeCpuNote = document.getElementById('upgrade-cpu-note');
     const upgradeCooling = document.getElementById('upgrade-cooling');
     const upgradeMigration = document.getElementById('upgrade-migration');
+    const upgradeMigrationCard = document.getElementById('upgrade-migration-card');
+    const upgradeMigrationNote = document.getElementById('upgrade-migration-note');
 
     // Елементи кошторису
     const modeBadge = document.getElementById('calc-mode-badge');
@@ -82,7 +84,8 @@
       upgradeDevice, ramRange, ramInput, ramError, upgradeSsd,
       upgradeCpu, upgradeCpuCard, upgradeCpuNote, upgradeCooling, upgradeMigration,
       modeBadge, summaryDevice, baseSumEl, extrasSumEl, etaEl,
-      totalPriceEl, globalErrorEl, applyBtn, resetBtn
+      totalPriceEl, globalErrorEl, applyBtn, resetBtn, upgradeMigrationCard,
+      upgradeMigrationNote
     ];
 
     if (requiredElements.some((el) => !el)) {
@@ -110,6 +113,19 @@
         upgradeCpuNote.textContent = 'Недоступно для ноутбуків (процесор розпаяний на платі)';
       } else {
         upgradeCpuNote.textContent = '+900 грн (робота без вартості CPU)';
+      }
+    }
+
+    function syncMigrationAvailability() {
+      const hasNewSsd = upgradeSsd.value !== 'none';
+      upgradeMigration.disabled = !hasNewSsd;
+      upgradeMigrationCard.classList.toggle('is-disabled', !hasNewSsd);
+
+      if (!hasNewSsd) {
+        upgradeMigration.checked = false;
+        upgradeMigrationNote.textContent = 'Доступно лише при виборі нового SSD';
+      } else {
+        upgradeMigrationNote.textContent = '+500 грн';
       }
     }
 
@@ -174,6 +190,7 @@
 
     function calculateUpgrade() {
       syncCpuAvailability();
+      syncMigrationAvailability();
       const device = DEVICES[upgradeDevice.value] || DEVICES.pc;
       modeBadge.textContent = 'Апгрейд';
       summaryDevice.textContent = device.label;
