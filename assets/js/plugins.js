@@ -20,39 +20,53 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Ініціалізація Swiper.js для секції відгуків
+  // 2. Лінива ініціалізація Swiper.js (прибирає Forced reflow на старті)
   const swiperContainer = document.querySelector('.testimonials-swiper');
   if (swiperContainer && typeof Swiper !== 'undefined') {
-    new Swiper('.testimonials-swiper', {
-      slidesPerView: 1,
-      spaceBetween: 24,
-      initialSlide: 0,
-      loop: true,
-      grabCursor: true,
-      autoplay: {
-        delay: 4500,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true
-      },
-      pagination: {
-        el: '.testimonials-swiper .swiper-pagination',
-        clickable: true
-      },
-      navigation: {
-        nextEl: '.testimonials-slider-wrapper .swiper-button-next',
-        prevEl: '.testimonials-slider-wrapper .swiper-button-prev'
-      },
-      breakpoints: {
-        640: {
-          slidesPerView: 2,
-          spaceBetween: 20
+    const initTestimonialsSwiper = () => {
+      new Swiper('.testimonials-swiper', {
+        slidesPerView: 1,
+        spaceBetween: 24,
+        initialSlide: 0,
+        loop: true,
+        grabCursor: true,
+        autoplay: {
+          delay: 4500,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true
         },
-        1024: {
-          slidesPerView: 3,
-          spaceBetween: 24
+        pagination: {
+          el: '.testimonials-swiper .swiper-pagination',
+          clickable: true
+        },
+        navigation: {
+          nextEl: '.testimonials-slider-wrapper .swiper-button-next',
+          prevEl: '.testimonials-slider-wrapper .swiper-button-prev'
+        },
+        breakpoints: {
+          640: {
+            slidesPerView: 2,
+            spaceBetween: 20
+          },
+          1024: {
+            slidesPerView: 3,
+            spaceBetween: 24
+          }
         }
-      }
-    });
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const swiperObserver = new IntersectionObserver((entries, observer) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          initTestimonialsSwiper();
+          observer.disconnect();
+        }
+      }, { rootMargin: '250px 0px' });
+      swiperObserver.observe(swiperContainer);
+    } else {
+      initTestimonialsSwiper();
+    }
   }
 
   // 3. Ініціалізація Fancybox для галереї виконаних робіт

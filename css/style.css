@@ -1106,9 +1106,11 @@ ul, ol {
 
 @media (max-width: 1200px) {
   .hero-bg {
-    background-image: none;
-    background-color: var(--color-surface-default);
-  }
+  background-color: var(--color-surface-default);
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+}
 }
 
 @media (max-width: 1024px) {
