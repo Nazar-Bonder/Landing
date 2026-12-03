@@ -355,13 +355,19 @@ ul, ol {
 }
 
 .hero-bg {
-  background-image: url('../assets/images/hero-banner.webp');
-  background-size: cover;
-  background-position: right center;
-  background-repeat: no-repeat;
+  background-color: var(--color-surface-default);
   min-height: 650px;
   display: flex;
   align-items: center;
+}
+
+@media (min-width: 1201px) {
+  .hero-bg {
+    background-image: url('../assets/images/hero-banner.webp');
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+  }
 }
 
 .hero-container-left {
@@ -1104,14 +1110,6 @@ ul, ol {
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 
-@media (max-width: 1200px) {
-  .hero-bg {
-  background-color: var(--color-surface-default);
-  min-height: 650px;
-  display: flex;
-  align-items: center;
-}
-}
 
 @media (max-width: 1024px) {
   .services-grid {
