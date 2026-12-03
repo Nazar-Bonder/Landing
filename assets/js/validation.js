@@ -5,6 +5,8 @@ const REGEX_NAME = /^[a-zA-Zа-яА-ЯіІїЇєЄґҐ'’\-\s]{2,60}$/;
 const REGEX_PHONE = /^\+380\d{9}$/;
 const REGEX_EMAIL = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const REGEX_MODEL = /^[a-zA-Zа-яА-ЯіІїЇєЄґҐ0-9\s\-./()+]{2,80}$/;
+const MESSAGE_MIN_LENGTH = 10;
+const MESSAGE_MAX_LENGTH = 500;
 
 // ==========================================================================
 // 2. Допоміжні функції керування UI-станами та доступністю (ARIA)
@@ -125,8 +127,12 @@ function validateMessage() {
   const error = document.getElementById('messageError');
   const value = input.value.trim();
 
-  if (value.length < 10) {
-    showError(input, error, `Опишіть поломку детальніше (мінімум 10 символів, зараз: ${value.length}).`);
+  if (value.length < MESSAGE_MIN_LENGTH) {
+    showError(input, error, `Опишіть поломку детальніше (мінімум ${MESSAGE_MIN_LENGTH} символів, зараз: ${value.length}).`);
+    return false;
+  }
+  if (value.length > MESSAGE_MAX_LENGTH) {
+    showError(input, error, `Опис занадто довгий (максимум ${MESSAGE_MAX_LENGTH} символів, зараз: ${value.length}).`);
     return false;
   }
 
@@ -167,7 +173,8 @@ function isEntireFormReady() {
     modelVal.length >= 2 &&
     REGEX_MODEL.test(modelVal) &&
     deviceChecked &&
-    messageVal.length >= 10 &&
+    messageVal.length >= MESSAGE_MIN_LENGTH &&
+    messageVal.length <= MESSAGE_MAX_LENGTH &&
     agreementChecked
   );
 }
@@ -190,12 +197,16 @@ function handlePhoneUxInput(event) {
   const input = event.target;
   let cleaned = input.value.replace(/[^\d+]/g, '');
 
-  if (cleaned.startsWith('0')) {
-    cleaned = '+380' + cleaned.slice(1);
+  const hasLeadingPlus = cleaned.startsWith('+');
+  cleaned = cleaned.replace(/\+/g, '');
+  if (hasLeadingPlus) {
+    cleaned = '+' + cleaned;
   }
 
-  if (cleaned.indexOf('+') > 0) {
-    cleaned = cleaned.replace(/\+/g, '');
+  if (cleaned.startsWith('0')) {
+    cleaned = '+380' + cleaned.slice(1);
+  } else if (cleaned.startsWith('380')) {
+    cleaned = '+' + cleaned;
   }
 
   if (cleaned.startsWith('+380') && cleaned.length > 13) {
@@ -218,6 +229,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('diagnosticForm');
   const successModal = document.getElementById('successModal');
   const closeModalBtn = document.getElementById('closeModalBtn');
+  const submitBtn = document.getElementById('submitBtn');
+
+  if (!form || !successModal || !closeModalBtn) return;
 
   const fieldsConfig = [
     { id: 'username', validator: validateName },
@@ -284,6 +298,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeModal() {
     successModal.hidden = true;
+    if (submitBtn) {
+      submitBtn.focus();
+    }
   }
 
   closeModalBtn.addEventListener('click', closeModal);

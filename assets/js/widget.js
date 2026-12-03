@@ -8,14 +8,21 @@
     monitor: { label: 'Монітор', coef: 0.85, bookingRadio: 'monitor' }
   };
 
+  const RAM_LIMITS = {
+    pc: 128,
+    laptop: 64
+  };
+
   const UPGRADE_PRICES = {
     ramPerGb: 110,
-    ramMax: 128,
     ssd: { none: 0, 512: 1900, 1000: 3200, 2000: 5800 },
     cpuWork: 900,
     cooling: 750,
     migration: 500
   };
+
+  const APPLY_TEXT_DEFAULT = 'Перенести розрахунок у заявку';
+  const APPLY_TEXT_DIAGNOSTIC = 'Записатись на безкоштовну діагностику';
 
   function formatUAH(amount) {
     if (!Number.isFinite(amount) || amount < 0) return '—';
@@ -37,11 +44,15 @@
     // Елементи режиму «Ремонт»
     const repairDevice = document.getElementById('repair-device');
     const repairWorks = document.querySelectorAll('.repair-work');
+    const repairOs = document.getElementById('repair-os');
+    const repairOsCard = document.getElementById('repair-os-card');
+    const repairOsNote = document.getElementById('repair-os-note');
     const repairUrgent = document.getElementById('repair-urgent');
     const repairDelivery = document.getElementById('repair-delivery');
 
     // Елементи режиму «Апгрейд»
     const upgradeDevice = document.getElementById('upgrade-device');
+    const ramHint = document.getElementById('upgrade-ram-hint');
     const ramRange = document.getElementById('upgrade-ram-range');
     const ramInput = document.getElementById('upgrade-ram-input');
     const ramError = document.getElementById('upgrade-ram-error');
@@ -61,9 +72,29 @@
     const extrasSumEl = document.getElementById('calc-extras-sum');
     const etaEl = document.getElementById('calc-eta');
     const totalPriceEl = document.getElementById('calc-total-price');
+    const globalNoticeEl = document.getElementById('calc-global-notice');
     const globalErrorEl = document.getElementById('calc-global-error');
     const applyBtn = document.getElementById('calc-apply-btn');
+    const applyBtnText = document.getElementById('calc-apply-text');
     const resetBtn = document.getElementById('calc-reset-btn');
+
+    const requiredElements = [
+      panelRepair, panelUpgrade, repairDevice, repairOs, repairOsCard, repairOsNote,
+      repairUrgent, repairDelivery, upgradeDevice, ramHint, ramRange, ramInput,
+      ramError, upgradeSsd, upgradeCpu, upgradeCpuCard, upgradeCpuNote,
+      upgradeCooling, upgradeMigration, upgradeMigrationCard, upgradeMigrationNote,
+      modeBadge, summaryDevice, baseSumEl, extrasSumEl, etaEl, totalPriceEl,
+      globalNoticeEl, globalErrorEl, applyBtn, applyBtnText, resetBtn
+    ];
+
+    if (requiredElements.some((el) => !el)) {
+      console.warn('[Chip & Byte Widget] Ініціалізацію зупинено: відсутні необхідні DOM-елементи.');
+      return;
+    }
+
+    function getCurrentRamMax() {
+      return RAM_LIMITS[upgradeDevice.value] ?? 128;
+    }
 
     function setRamError(msg) {
       if (msg) {
@@ -79,29 +110,45 @@
       }
     }
 
-    const requiredElements = [
-      panelRepair, panelUpgrade, repairDevice, repairUrgent, repairDelivery,
-      upgradeDevice, ramRange, ramInput, ramError, upgradeSsd,
-      upgradeCpu, upgradeCpuCard, upgradeCpuNote, upgradeCooling, upgradeMigration,
-      modeBadge, summaryDevice, baseSumEl, extrasSumEl, etaEl,
-      totalPriceEl, globalErrorEl, applyBtn, resetBtn, upgradeMigrationCard,
-      upgradeMigrationNote
-    ];
-
-    if (requiredElements.some((el) => !el)) {
-      console.warn('[Chip & Byte Widget] Ініціалізацію зупинено: відсутні необхідні DOM-елементи.');
-      return;
-    }
-
     function setSummaryInvalid(message = '') {
       lastSummary = null;
       baseSumEl.textContent = '—';
       extrasSumEl.textContent = '—';
       etaEl.textContent = '—';
       totalPriceEl.textContent = 'Перевірте дані';
+      globalNoticeEl.hidden = true;
       globalErrorEl.textContent = message;
       globalErrorEl.hidden = !message;
+      applyBtnText.textContent = APPLY_TEXT_DEFAULT;
       applyBtn.disabled = true;
+    }
+
+    function syncOsAvailability() {
+      const isNoOsDevice = repairDevice.value === 'gpu' || repairDevice.value === 'monitor';
+      repairOs.disabled = isNoOsDevice;
+      repairOsCard.classList.toggle('is-disabled', isNoOsDevice);
+
+      if (isNoOsDevice) {
+        repairOs.checked = false;
+        repairOsNote.textContent = 'Недоступно для відеокарт та моніторів';
+      } else {
+        repairOsNote.textContent = 'від 600 грн • 1 день';
+      }
+    }
+
+    function syncRamLimit(clampCurrentValue = false) {
+      const maxRam = getCurrentRamMax();
+      ramRange.max = String(maxRam);
+      ramInput.max = String(maxRam);
+      ramHint.textContent = `від 0 до ${maxRam} ГБ (крок 4 ГБ, ${UPGRADE_PRICES.ramPerGb} грн / ГБ)`;
+
+      if (clampCurrentValue && ramInput.value.trim() !== '') {
+        const currentVal = Number(ramInput.value);
+        if (Number.isFinite(currentVal) && currentVal > maxRam) {
+          ramInput.value = String(maxRam);
+          ramRange.value = String(maxRam);
+        }
+      }
     }
 
     function syncCpuAvailability() {
@@ -112,7 +159,7 @@
         upgradeCpu.checked = false;
         upgradeCpuNote.textContent = 'Недоступно для ноутбуків (процесор розпаяний на платі)';
       } else {
-        upgradeCpuNote.textContent = '+900 грн (робота без вартості CPU)';
+        upgradeCpuNote.textContent = '+900 грн (робота без вартості процесора)';
       }
     }
 
@@ -130,6 +177,7 @@
     }
 
     function calculateRepair() {
+      syncOsAvailability();
       const device = DEVICES[repairDevice.value] || DEVICES.laptop;
       modeBadge.textContent = 'Ремонт';
       summaryDevice.textContent = device.label;
@@ -138,7 +186,7 @@
       let baseSum = 0;
 
       repairWorks.forEach((cb) => {
-        if (cb.checked) {
+        if (cb.checked && !cb.disabled) {
           const price = Number(cb.dataset.price) || 0;
           baseSum += Math.round(price * device.coef);
           selectedWorks.push(cb.dataset.label);
@@ -150,17 +198,22 @@
         extrasSumEl.textContent = '0 грн';
         etaEl.textContent = 'Після огляду';
         totalPriceEl.textContent = 'Після діагностики';
-        globalErrorEl.textContent = 'Оберіть хоча б одну послугу або залиште заявку на безкоштовну діагностику.';
-        globalErrorEl.hidden = false;
+        globalErrorEl.hidden = true;
+        globalNoticeEl.textContent = 'Послуги не обрано — ви можете записатись на безкоштовну діагностику, щоб майстер визначив причину.';
+        globalNoticeEl.hidden = false;
+        applyBtnText.textContent = APPLY_TEXT_DIAGNOSTIC;
         applyBtn.disabled = false;
         lastSummary = {
           device,
-          text: `Запит на діагностику: ${device.label} (конкретні роботи не обрано).`
+          text: `Запит на безкоштовну діагностику: ${device.label} (конкретні роботи не обрано).`
         };
         return;
       }
 
       globalErrorEl.hidden = true;
+      globalNoticeEl.hidden = true;
+      applyBtnText.textContent = APPLY_TEXT_DEFAULT;
+
       const urgentFee = repairUrgent.checked ? Math.round(baseSum * 0.3) : 0;
       const deliveryFee = repairDelivery.checked ? 250 : 0;
       const extras = urgentFee + deliveryFee;
@@ -189,22 +242,28 @@
     }
 
     function calculateUpgrade() {
+      syncRamLimit(false);
       syncCpuAvailability();
       syncMigrationAvailability();
+
       const device = DEVICES[upgradeDevice.value] || DEVICES.pc;
+      const maxRam = getCurrentRamMax();
+
       modeBadge.textContent = 'Апгрейд';
       summaryDevice.textContent = device.label;
+      globalNoticeEl.hidden = true;
+      applyBtnText.textContent = APPLY_TEXT_DEFAULT;
 
       const rawRam = String(ramInput.value ?? '').trim();
       const ramGb = Number(rawRam);
 
       if (rawRam === '' || Number.isNaN(ramGb) || !Number.isFinite(ramGb)) {
-        setRamError('Введіть обсяг ОЗП числом (від 0 до 128 ГБ).');
+        setRamError(`Введіть обсяг ОЗП числом (від 0 до ${maxRam} ГБ).`);
         setSummaryInvalid();
         return;
       }
-      if (ramGb < 0 || ramGb > UPGRADE_PRICES.ramMax) {
-        setRamError(`Допустимий обсяг ОЗП: від 0 до ${UPGRADE_PRICES.ramMax} ГБ.`);
+      if (ramGb < 0 || ramGb > maxRam) {
+        setRamError(`Допустимий обсяг ОЗП для цього пристрою: від 0 до ${maxRam} ГБ.`);
         setSummaryInvalid();
         return;
       }
@@ -213,12 +272,11 @@
         setSummaryInvalid();
         return;
       }
-
       if (ramGb % 4 !== 0) {
         setRamError('Обсяг ОЗП має бути кратним 4 ГБ (наприклад: 4, 8, 16, 32, 64).');
         setSummaryInvalid();
         return;
-    }
+      }
 
       setRamError('');
       globalErrorEl.hidden = true;
@@ -251,7 +309,7 @@
       const parts = [];
       if (ramGb > 0) parts.push(`+${ramGb} ГБ ОЗП`);
       if (ssdKey !== 'none') parts.push(`SSD ${ssdKey === '512' ? '512 ГБ' : `${Number(ssdKey) / 1000} ТБ`}`);
-      if (upgradeCpu.checked) parts.push('заміна CPU + BIOS');
+      if (upgradeCpu.checked) parts.push('заміна процесора + BIOS');
       if (upgradeCooling.checked) parts.push('апгрейд охолодження');
       if (upgradeMigration.checked) parts.push('перенесення ОС');
 
@@ -292,19 +350,29 @@
     repairUrgent.addEventListener('change', recalculate);
     repairDelivery.addEventListener('change', recalculate);
 
-    // Події «Апгрейд» (синхронізація слайдера та інпуту ОЗП)
-    upgradeDevice.addEventListener('change', recalculate);
+    // Події «Апгрейд»
+    upgradeDevice.addEventListener('change', () => {
+      syncRamLimit(true);
+      recalculate();
+    });
+
     ramRange.addEventListener('input', () => {
       ramInput.value = ramRange.value;
       recalculate();
     });
+
     ramInput.addEventListener('input', () => {
-      const val = Number(ramInput.value);
-      if (Number.isFinite(val) && val >= 0 && val <= UPGRADE_PRICES.ramMax) {
-        ramRange.value = String(val);
+      const raw = ramInput.value.trim();
+      const maxRam = getCurrentRamMax();
+      if (raw !== '') {
+        const val = Number(raw);
+        if (Number.isFinite(val) && val >= 0 && val <= maxRam) {
+          ramRange.value = String(val);
+        }
       }
       recalculate();
     });
+
     upgradeSsd.addEventListener('change', recalculate);
     upgradeCpu.addEventListener('change', recalculate);
     upgradeCooling.addEventListener('change', recalculate);
@@ -344,6 +412,7 @@
         repairDelivery.checked = false;
       } else {
         upgradeDevice.selectedIndex = 0;
+        syncRamLimit(true);
         ramInput.value = '16';
         ramRange.value = '16';
         upgradeSsd.selectedIndex = 0;
