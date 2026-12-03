@@ -95,16 +95,17 @@
   padding: 0 56px;
 }
 
-.testimonials-swiper {
-  padding: 20px 8px 60px;
+.testimonials-slider-wrapper .testimonials-swiper {
+  padding: 20px 8px 64px;
+  --swiper-pagination-bottom: 6px;
 }
 
-.testimonials-swiper .swiper-slide {
+.testimonials-slider-wrapper .testimonials-swiper .swiper-slide {
   height: auto;
   display: flex;
 }
 
-.testimonials-swiper .testimonial-card {
+.testimonials-slider-wrapper .testimonials-swiper .testimonial-card {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -149,15 +150,16 @@
   font-weight: 700;
 }
 
-/* Збільшені клікабельні тач-таргети (28x28px) для крапок пагінації */
-.testimonials-swiper .swiper-pagination {
-  bottom: 8px;
+/* Збільшені клікабельні тач-таргети (28x28px) під картками відгуків */
+.testimonials-slider-wrapper .testimonials-swiper .swiper-pagination {
+  bottom: 6px;
+  top: auto;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.testimonials-swiper .swiper-pagination-bullet {
+.testimonials-slider-wrapper .testimonials-swiper .swiper-pagination .swiper-pagination-bullet {
   width: 28px;
   height: 28px;
   margin: 0 2px;
@@ -166,7 +168,7 @@
   position: relative;
 }
 
-.testimonials-swiper .swiper-pagination-bullet::after {
+.testimonials-slider-wrapper .testimonials-swiper .swiper-pagination .swiper-pagination-bullet::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -180,11 +182,12 @@
   transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
-.testimonials-swiper .swiper-pagination-bullet-active::after {
+.testimonials-slider-wrapper .testimonials-swiper .swiper-pagination .swiper-pagination-bullet-active::after {
   background: var(--color-primary, #164E3B);
   opacity: 1;
   transform: translate(-50%, -50%) scale(1.15);
 }
+
 
 /* Адаптив */
 @media (max-width: 992px) {

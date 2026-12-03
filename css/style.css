@@ -302,14 +302,16 @@ ul, ol {
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
+  white-space: nowrap;
 }
 
 .nav-menu a:hover {
   color: var(--color-primary);
 }
 
-.nav-mobile-cta {
+.nav-menu a.nav-mobile-cta {
   display: none;
+  color: var(--color-on-primary);
 }
 
 .header-action {
@@ -1166,20 +1168,21 @@ ul, ol {
     padding: var(--space-3) var(--space-2);
     font-size: var(--font-size-body);
     border-radius: var(--radius-md);
+    white-space: normal;
   }
 
   .nav-menu a:hover {
     background-color: var(--color-surface-card);
   }
 
-  .nav-menu .nav-mobile-cta {
+  .nav-menu a.nav-mobile-cta {
     display: inline-flex;
     margin-top: var(--space-3);
     padding: 12px 18px;
     color: var(--color-on-primary);
   }
 
-  .nav-menu .nav-mobile-cta:hover {
+  .nav-menu a.nav-mobile-cta:hover {
     background-color: var(--color-primary-hover);
     color: var(--color-on-primary);
   }
