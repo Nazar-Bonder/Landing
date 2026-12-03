@@ -8,7 +8,7 @@
 
     if (!header || !burgerBtn || !navMenu) return;
 
-    const icon = burgerBtn.querySelector('i');
+    const iconUse = burgerBtn.querySelector('use');
     const desktopQuery = window.matchMedia('(min-width: 769px)');
 
     function setMenuState(isOpen) {
@@ -20,9 +20,8 @@
         isOpen ? 'Закрити меню навігації' : 'Відкрити меню навігації'
       );
 
-      if (icon) {
-        icon.classList.toggle('fa-bars', !isOpen);
-        icon.classList.toggle('fa-xmark', isOpen);
+      if (iconUse) {
+        iconUse.setAttribute('href', isOpen ? '#icon-close' : '#icon-bars');
       }
     }
 

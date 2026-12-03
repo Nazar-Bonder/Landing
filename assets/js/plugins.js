@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. Ініціалізація Typed.js у Hero-секції
   const typedTarget = document.querySelector('#typed-device');
   if (typedTarget && typeof Typed !== 'undefined') {
+    typedTarget.textContent = '';
     new Typed('#typed-device', {
       strings: [
         'ноутбуків',
@@ -69,4 +70,20 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // 4. YouTube Click-to-Load фасад (нуль сторонніх запитів і кукі до кліку)
+  document.querySelectorAll('.video-facade').forEach((facadeBtn) => {
+    facadeBtn.addEventListener('click', () => {
+      const videoId = facadeBtn.dataset.videoId;
+      if (!videoId) return;
+
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+      iframe.title = 'Промо-відео майстерні Chip & Byte';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+
+      facadeBtn.replaceWith(iframe);
+    }, { once: true });
+  });
 });
